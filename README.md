@@ -3,9 +3,9 @@
 A terminal-based UPI payment simulator with RFID tag support via Arduino Nano and MySQL.  
 Built with Python 3.12, runs entirely on the CLI.
 
-**Authors:** Utkarsh Kamat and Mayank Gaunkar  
+**Authors:** Utkarsh Kamat and Mayank Gaonkar 
 **Version:** 1.0.0  
-**GitHub:** https://github.com/ushicodes/poishe-upi
+**GitHub:** https://github.com/ushiecodes/poishe-upi.git
 
 ---
 
@@ -25,7 +25,7 @@ Built with Python 3.12, runs entirely on the CLI.
 ### 1. Clone the repo
 
 ```bash
-git clone https://github.com/ushicodes/poishe-upi.git
+git clone https://github.com/ushiecodes/poishe-upi.git
 cd poishe-upi
 ```
 
