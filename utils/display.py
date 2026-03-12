@@ -17,15 +17,23 @@ class C:
     CYAN   = "\033[96m"
     WHITE  = "\033[97m"
     DIM    = "\033[2m"
+    MAGENTA = "\033[95m"
+
+
+def _hyperlink(url: str, text: str) -> str:
+    """OSC 8 hyperlink — clickable in Windows Terminal, iTerm2, most modern terminals."""
+    return f"\033]8;;{url}\033\\{text}\033]8;;\033\\"
 
 
 BANNER = r"""
-  ____       _      _          _   _  ____    ___ 
- |  _ \  ___(_)___ | |__   ___| | | ||  _ \  |_ _|
- | |_) |/ _ \ / __|| '_ \ / _ \ | | || |_) |  | | 
- |  __/| (_) | (__ | | | ||  __/ |_| ||  __/   | | 
- |_|    \___/ \___||_| |_| \___|\___/ |_|      |___|
+  ____       _      _          _   _  ____   ___ 
+ |  _ \  ___(_)___ | |__   ___| | | ||  _ \ |_ _|
+ | |_) |/ _ \ / __|| '_ \ / _ \ | | || |_) | | | 
+ |  __/| (_) | (__ | | | ||  __/ |_| ||  __/ | | 
+ |_|    \___/ \___||_| |_| \___|\___/ |_|   |___|
 """
+
+TAGLINE = "  A terminal-based UPI payment simulator with RFID tag support\n  via Arduino Nano and MySQL. Built with Python 3.12, runs on CLI."
 
 
 def clear() -> None:
@@ -35,9 +43,13 @@ def clear() -> None:
 def print_banner() -> None:
     clear()
     print(C.CYAN + C.BOLD + BANNER + C.RESET)
-    print(f"  {C.DIM}Version  : {C.RESET}{C.WHITE}{APP_VERSION}{C.RESET}")
-    print(f"  {C.DIM}Author   : {C.RESET}{C.WHITE}{AUTHOR}{C.RESET}")
-    print(f"  {C.DIM}GitHub   : {C.RESET}{C.WHITE}{GITHUB}{C.RESET}")
+    print(C.DIM + "  " + "─" * 50 + C.RESET)
+    print(C.WHITE + TAGLINE + C.RESET)
+    print(C.DIM + "  " + "─" * 50 + C.RESET)
+    print()
+    print(f"  {C.DIM}version  {C.RESET}{C.GREEN}{APP_VERSION}{C.RESET}   "
+          f"{C.DIM}author  {C.RESET}{C.WHITE}{AUTHOR}{C.RESET}")
+    print(f"  {C.DIM}github   {C.RESET}{C.MAGENTA}{_hyperlink(GITHUB, GITHUB)}{C.RESET}")
     print()
 
 
