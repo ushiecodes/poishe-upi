@@ -4,7 +4,8 @@ Entry point for Poishe UPI CLI application.
 """
 
 import sys
-
+from dotenv import load_dotenv
+load_dotenv()
 
 def main():
     try:
